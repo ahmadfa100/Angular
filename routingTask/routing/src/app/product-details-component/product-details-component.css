@@ -1,0 +1,16 @@
+.details {
+  padding: 30px;
+  text-align: center;
+}
+
+.details img {
+  border-radius: 10px;
+}
+
+.details button {
+  background-color: orange;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}

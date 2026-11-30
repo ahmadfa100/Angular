@@ -1,0 +1,25 @@
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background-color: #222;
+  padding: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+}
+
+.active {
+  background-color: orange;
+  color: black;
+  border-radius: 5px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  margin-right: auto;
+}

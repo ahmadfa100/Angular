@@ -1,0 +1,11 @@
+<h1>Categories</h1>
+
+@if (isLoading()) {
+  <p>Loading categories...</p>
+} @else {
+  @for (item of categories(); track $index) {
+    <div class="card">
+      <h2>{{ item }}</h2>
+    </div>
+  }
+}

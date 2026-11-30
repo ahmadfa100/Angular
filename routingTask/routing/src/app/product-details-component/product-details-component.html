@@ -1,0 +1,39 @@
+<div class="details">
+
+  @if (product) {
+
+    <h1>{{ product.name }}</h1>
+
+    <img [src]="product.image" width="250" />
+
+    <p>Product ID: {{ product.id }}</p>
+
+    <p>Price: {{ product.price }} JD</p>
+
+    <p>Category: {{ product.category }}</p>
+
+    @if (product.isAvailable) {
+      <p>Available</p>
+    } @else {
+      <p>Out of Stock</p>
+    }
+
+    @if (product.discount > 0) {
+      <p>Discount: {{ product.discount }}%</p>
+    } @else {
+      <p>No Discount</p>
+    }
+
+  } @else {
+
+    <h2>Product Not Found</h2>
+
+    <p>The requested product does not exist.</p>
+
+  }
+
+  <button (click)="goBack()">
+    Back to Products
+  </button>
+
+</div>
