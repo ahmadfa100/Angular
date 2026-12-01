@@ -1,0 +1,16 @@
+nav {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  background-color: #1e293b;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+nav a:hover {
+  color: orange;
+}

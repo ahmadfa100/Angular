@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgClass, NgStyle } from '@angular/common';
-
+import { Router } from '@angular/router';
 @Component({
   imports: [NgClass, NgStyle],
   selector: 'app-product-list-component',
@@ -8,6 +8,8 @@ import { NgClass, NgStyle } from '@angular/common';
   templateUrl: './product-list-component.html',
 })
 export class ProductListComponent {
+  private router = inject(Router)
+
   products = [
     {
       id: 1,
@@ -88,5 +90,9 @@ export class ProductListComponent {
 
   buyProduct(name: string) {
     alert('You bought ' + name);
+  }
+
+  openList(id:number):void{
+    this.router.navigate(['/product', id])
   }
 }

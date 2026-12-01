@@ -1,0 +1,21 @@
+@if (product) {
+  <img [src]="product.image" />
+
+  <h1>{{ product.productName }}</h1>
+
+  <p>{{ product.description }}</p>
+
+  <p>Price: {{ product.price }} $</p>
+
+  <p>Category: {{ product.category }}</p>
+
+  <p>Discount: {{ product.discount }}%</p>
+
+  @if (product.isAvailable) {
+    <p>In Stock</p>
+  } @else {
+    <p>Out of Stock</p>
+  }
+} @else {
+  <h2>Product not found</h2>
+}

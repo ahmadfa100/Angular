@@ -1,0 +1,21 @@
+@for (product of products; track product.id) {
+
+  <img [src]="product.image">
+
+  <h2>{{ product.productName }}</h2>
+
+  <p>{{ product.description }}</p>
+
+  <p>Price: {{ product.price }} $</p>
+
+  @if (product.isAvailable) {
+    <p>In Stock</p>
+  } @else {
+    <p>Out of Stock</p>
+  }
+
+  @if (product.discount > 0) {
+    <p>Discount: {{ product.discount }}%</p>
+  }
+
+}
