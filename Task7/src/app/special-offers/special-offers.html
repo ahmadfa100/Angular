@@ -1,1 +1,28 @@
-<p>special-offers works!</p>
+<h1>Special Offers</h1>
+
+@if (products.length == 0) {
+  <p>No special offers available</p>
+}
+
+@for (product of products | slice: 0 : 6; track product.id) {
+  <div>
+    <img [src]="product.image" width="150" />
+
+    <h2>{{ product.productName }}</h2>
+
+    <p>{{ product.description }}</p>
+
+    <p>Original Price: {{ product.price | currency: 'JOD' }}</p>
+
+    <p>Discount: {{ product.discount / 100 | percent }}</p>
+
+    <p>
+      Final Price:
+      {{ product.price - (product.price * product.discount) / 100 | currency: 'JOD' }}
+    </p>
+
+    <button [routerLink]="['/products', product.id]">View Details</button>
+  </div>
+
+  <hr />
+}
