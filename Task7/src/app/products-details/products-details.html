@@ -1,0 +1,37 @@
+<h1>Product Details</h1>
+
+@if (product) {
+  <h2>{{ product.productName | titlecase }}</h2>
+
+  <img [src]="product.image" width="200" />
+
+  <p>Product ID : {{ product.id }}</p>
+
+  <p>Category : {{ ps.getCategoryName(product.category) | titlecase }}</p>
+
+  <p>Description : {{ product.description | slice: 0 : 150 }}</p>
+
+  <p>Original Price : {{ product.price | currency: 'JOD' }}</p>
+
+  <p>Discount : {{ product.discount / 100 | percent }}</p>
+
+  <p>
+    Discount Amount :
+    {{ (product.price * product.discount) / 100 | number: '1.2-2' }} JD
+  </p>
+
+  <p>
+    Final Price :
+    {{ calculateFinalPrice(product.price, product.discount) | currency: 'JOD' }}
+  </p>
+
+  @if (product.isAvailable) {
+    <p>Available</p>
+  } @else {
+    <p>Out of Stock</p>
+  }
+} @else {
+  <h2>Product Not Found</h2>
+}
+
+<button routerLink="/products">Back to Products</button>

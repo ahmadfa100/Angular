@@ -1,0 +1,45 @@
+<h1>Our Products</h1>
+
+@for (product of products; track product.id) {
+  <div
+    [ngClass]="{
+      available: product.isAvailable,
+      unavailable: !product.isAvailable,
+      discounted: product.discount > 0,
+    }"
+  >
+    <img [src]="product.image" width="150" />
+
+    <h2>{{ product.productName | uppercase }}</h2>
+
+    <p>Category: {{ productService.getCategoryName(product.category) | titlecase }}</p>
+
+    <p>{{ product.description | slice: 0 : 50 }}</p>
+
+    <p>Price: {{ product.price | currency: 'JOD' }}</p>
+
+    <p>Discount: {{ product.discount / 100 | percent }}</p>
+
+    <p>Discount Amount: {{ (product.price * product.discount) / 100 | number: '1.2-2' }} JD</p>
+
+    @if (product.isAvailable) {
+      <p>Available</p>
+    } @else {
+      <p>Out of Stock</p>
+    }
+
+    @if (product.discount > 0) {
+      <p
+        [ngStyle]="{
+          color: product.discount >= 15 ? 'red' : 'orange',
+        }"
+      >
+        Special Offer
+      </p>
+    }
+
+    <button [routerLink]="['/products', product.id]">View Details</button>
+  </div>
+
+  <br />
+}

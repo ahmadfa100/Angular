@@ -1,0 +1,12 @@
+.available {
+  border: 2px solid green;
+}
+
+.unavailable {
+  border: 2px solid red;
+  opacity: 0.5;
+}
+
+.discounted {
+  background-color: lightyellow;
+}

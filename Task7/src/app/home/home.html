@@ -1,0 +1,23 @@
+<h3>{{ welcomeMessage | titlecase }}</h3>
+
+<h3>Our products:</h3>
+
+@for (item of products | slice: 0 : 4; track $index) {
+  <div>
+    <h3>{{ item.productName }}</h3>
+
+    <img [src]="item.image" width="150" />
+
+    <p>Price : {{ item.price | currency: 'JOD' }}</p>
+
+    <p>Discount : {{ item.discount / 100 | percent }}</p>
+
+    <button [routerLink]="['/products', item.id]">View Details</button>
+  </div>
+}
+
+<p>Number of products : {{ products.length }}</p>
+
+<p>Number of available products : {{ aProducts }}</p>
+
+<p>Number of discounted products : {{ dProducts }}</p>
