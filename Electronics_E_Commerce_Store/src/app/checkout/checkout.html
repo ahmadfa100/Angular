@@ -1,0 +1,37 @@
+<h2>Checkout</h2>
+
+@if (cart.items.length) {
+  <form (ngSubmit)="placeOrder()">
+    <label>
+      Customer Name
+      <input name="name" [(ngModel)]="customer.name" />
+    </label>
+    <label>
+      Email
+      <input name="email" type="email" [(ngModel)]="customer.email" />
+    </label>
+    <label>
+      Phone Number
+      <input name="phone" type="tel" [(ngModel)]="customer.phone" />
+    </label>
+    <label>
+      Delivery Address
+      <textarea name="address" [(ngModel)]="customer.address"></textarea>
+    </label>
+
+    <h3>Selected Products</h3>
+    <ul>
+      @for (item of cart.items; track item.product.id) {
+        <li>{{ item.product.title }} x {{ item.quantity }}</li>
+      }
+    </ul>
+    <p>Total Price: {{ cart.getTotal() | currency }}</p>
+    <button [disabled]="cart.sending">Place Order</button>
+  </form>
+
+  @if (error) {
+    <p>{{ error }}</p>
+  }
+} @else {
+  <p>Your cart is empty.</p>
+}
