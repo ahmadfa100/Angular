@@ -1,0 +1,43 @@
+@if (product) {
+  <h2>{{ product.title }}</h2>
+  <img [src]="product.thumbnail" [alt]="product.title" width="250" />
+
+  <p>{{ product.description }}</p>
+  <p>Brand: {{ product.brand || 'Unbranded' }}</p>
+  <p>Category: {{ product.category.replace('-', ' ') | titlecase }}</p>
+  <p>Rating: {{ product.rating }} / 5</p>
+  <p>Original Price: {{ product.price | currency }}</p>
+
+  @if (product.discountPercentage) {
+    <p>Discounted Price: {{ cart.price(product) | currency }}</p>
+  }
+
+  @if (product.stock !== undefined) {
+    <p>Stock: {{ product.stock }}</p>
+  }
+
+  @if (product.sku || product.dimensions || product.weight !== undefined) {
+    <h3>Technical Specifications</h3>
+    @if (product.sku) {
+      <p>SKU: {{ product.sku }}</p>
+    }
+    @if (product.dimensions) {
+      <p>
+        Dimensions: {{ product.dimensions.width }} x {{ product.dimensions.height }} x
+        {{ product.dimensions.depth }}
+      </p>
+    }
+    @if (product.weight !== undefined) {
+      <p>Weight: {{ product.weight }}</p>
+    }
+  }
+
+  <button (click)="cart.addProduct(product)" [disabled]="cart.sending || product.stock === 0">
+    Add to Cart
+  </button>
+  <a routerLink="/cart">View Cart</a>
+} @else if (error) {
+  <p>{{ error }}</p>
+} @else {
+  <p>Loading product...</p>
+}

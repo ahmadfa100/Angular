@@ -1,0 +1,101 @@
+<h2>Product Management</h2>
+
+@if (message) {
+  <p role="status">{{ message }}</p>
+}
+
+@if (selectedProduct; as product) {
+  <h3>Update Product</h3>
+
+  <form (ngSubmit)="updateProduct(product)">
+    <label>
+      Product Name
+      <input type="text" name="title" [(ngModel)]="product.title" />
+    </label>
+
+    <label>
+      Description
+      <textarea name="description" [(ngModel)]="product.description"></textarea>
+    </label>
+
+    <label>
+      Price
+      <input type="number" step="any" name="price" [(ngModel)]="product.price" />
+    </label>
+
+    <label>
+      Brand
+      <input type="text" name="brand" [(ngModel)]="product.brand" />
+    </label>
+
+    <label>
+      Category
+      <input type="text" name="category" [(ngModel)]="product.category" />
+    </label>
+
+    <label>
+      Stock Quantity
+      <input type="number" name="stock" [(ngModel)]="product.stock" />
+    </label>
+
+    <label>
+      Discount Percentage
+      <input
+        type="number"
+        step="any"
+        name="discountPercentage"
+        [(ngModel)]="product.discountPercentage"
+      />
+    </label>
+
+    <label>
+      Product Image
+      <input type="text" name="thumbnail" [(ngModel)]="product.thumbnail" />
+    </label>
+
+    <button type="submit" [disabled]="loading">Update Product</button>
+    <button type="button" (click)="selectedProduct = undefined" [disabled]="loading">Cancel</button>
+  </form>
+} @else {
+  @if (loading) {
+    <p>Loading...</p>
+  }
+
+  @if (products.length) {
+    <div class="product-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock Quantity</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td><img [src]="product.thumbnail" [alt]="product.title" width="60" /></td>
+              <td>{{ product.id }}</td>
+              <td>{{ product.title }}</td>
+              <td>{{ product.brand || '-' }}</td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price | currency }}</td>
+              <td>{{ product.stock ?? '-' }}</td>
+              <td>
+                <button (click)="editProduct(product.id)" [disabled]="loading">Edit Product</button>
+                <button (click)="deleteProduct(product)" [disabled]="loading">Delete Product</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (!loading && !message) {
+    <p>No products found.</p>
+  }
+}
